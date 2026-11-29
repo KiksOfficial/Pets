@@ -55,14 +55,15 @@ function createPegs() {
 
 // Loo uus pall ülaosast väikese juhusliku nihkega
 function spawnBall() {
-    const jitter = (Math.random() - 0.5) * 24;
+    const jitter = (Math.random() - 0.5) * 0.25;
     balls.push({
         x: canvas.width / 2 + jitter,
         y: 28,
         vx: (Math.random() - 0.5) * 1.2,
         vy: 0,
         radius: BALL_RADIUS,
-        finished: false
+        finished: false,
+        alpha: 1,
     });
 }
 
@@ -71,8 +72,15 @@ function updateBalls() {
     const slotWidth = canvas.width / SLOT_COUNT;
     const slotTopY = canvas.height - SLOT_HEIGHT;
 
-    for (const ball of balls) {
-        if (ball.finished) continue;
+    for (let i = balls.length - 1; i >= 0; i--) {
+        const ball = balls[i];
+        if (ball.finished) {
+            ball.alpha -= 0.03;
+            if (ball.alpha <= 0) {
+                balls.splice(i, 1);
+            }
+            continue;
+        }
 
         ball.vy += GRAVITY;
         ball.vx *= FRICTION;
@@ -114,7 +122,7 @@ function updateBalls() {
             }
         }
 
-        // Kontrolli, kas pall jõudis alumistesse pesadesse
+        // Kontrolli, kas pall jõudis alumistesse pesadesse ja lisa kassitoit
         if (ball.y + ball.radius >= slotTopY) {
             ball.y = slotTopY - ball.radius;
             ball.finished = true;
@@ -124,6 +132,9 @@ function updateBalls() {
                 Math.max(0, Math.floor(ball.x / slotWidth))
             );
             lastResult = MULTIPLIERS[slotIndex];
+
+            const lisatavToit = parseFloat(MULTIPLIERS[slotIndex]);
+            uuendaToitKogus(toit_kogus + lisatavToit);
         }
     }
 }
@@ -165,6 +176,9 @@ function drawPegs() {
 // Joonista pallid
 function drawBalls() {
     for (const ball of balls) {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, ball.alpha);
+
         ctx.beginPath();
         ctx.arc(ball.x, ball.y, ball.radius, 0, Math.PI * 2);
         ctx.fillStyle = COLORS.coral;
@@ -172,6 +186,8 @@ function drawBalls() {
         ctx.lineWidth = 2;
         ctx.strokeStyle = COLORS.text;
         ctx.stroke();
+
+        ctx.restore();
     }
 }
 

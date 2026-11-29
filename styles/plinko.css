@@ -9,13 +9,27 @@
 body {
     background-color: var(--light-peach);
     color: #5c3a35;
-    font-family: 'Segoe UI', Roboto, sans-serif;
+    font-family: "Quicksand", 'Segoe UI', Roboto, sans-serif;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+}
+
+.header-right {
+  margin-left: auto;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  font-weight: 400;
+  color: black;
+}
+
+.plinko-wrapper {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    min-height: 100vh;
-    margin: 0;
     padding: 20px;
 }
 
