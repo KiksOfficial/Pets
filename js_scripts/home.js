@@ -1,6 +1,7 @@
 let hunger = document.getElementById("hunger");
 let kassitoit = document.getElementById("kassitoit");
 let img = document.getElementById("syda");
+let kass_surnud = false;
 
 const KASSITOIT_STORAGE = "kassitoit_storage";
 const HUNGER_STORAGE = "hunger_storage";
@@ -75,6 +76,11 @@ async function toggleImg() {
     return;
   }
 
+  if (kass_surnud) {
+    alert("Surnud kassi ei saa toita");
+    return;
+  }
+
   const praegune_nalg = Number(hunger.value);
 
   if (praegune_nalg >= 100) {
@@ -123,7 +129,10 @@ function drainHungerMain() {
     if (praegune_nalg > 0) {
       uuenda_nalg(praegune_nalg - 1);
     } else {
-      alert("PETS ON SURNUD!!!");
+      if (!kass_surnud) {
+        alert("PETS ON SURNUD!!!");
+      }
+      kass_surnud = true;
     }
   }
 }
