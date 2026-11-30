@@ -1,8 +1,9 @@
 let hunger = document.getElementById("hunger");
 let kassitoit = document.getElementById("kassitoit");
 let img = document.getElementById("syda");
-let kass_surnud = false;
+const KASS_SURNUD_STORAGE = "kass_surnud_storage";
 
+let kass_surnud = localStorage.getItem(KASS_SURNUD_STORAGE) === "true";
 const KASSITOIT_STORAGE = "kassitoit_storage";
 const HUNGER_STORAGE = "hunger_storage";
 
@@ -123,6 +124,7 @@ function drainHungerMain() {
   if (!hunger) {
     return;
   }
+
   setInterval(drainHunger, 300);
   function drainHunger() {
     const praegune_nalg = Number(hunger.value);
@@ -131,8 +133,9 @@ function drainHungerMain() {
     } else {
       if (!kass_surnud) {
         alert("PETS ON SURNUD!!!");
+        kass_surnud = true;
+        localStorage.setItem(KASS_SURNUD_STORAGE, "true");
       }
-      kass_surnud = true;
     }
   }
 }
