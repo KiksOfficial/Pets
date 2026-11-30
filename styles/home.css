@@ -63,13 +63,6 @@
   box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.05);
 }
 
-.header-right {
-  margin-left: auto;
-  display: flex;
-  flex-direction: row;
-  gap: 10px;
-}
-
 .feed_button {
   background-color: #ffdab9;
   color: #5a3a31;

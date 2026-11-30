@@ -66,14 +66,16 @@ function kuvaTsitaat() {
 
 // toggle image "syda.png"
 if (hunger) {
-  const praegune_nalg = init_storage_element(HUNGER_STORAGE);
-  uuenda_nalg(praegune_nalg);
+  const algne_nalg = init_storage_element(HUNGER_STORAGE);
+  uuenda_nalg(algne_nalg);
 }
 
 async function toggleImg() {
   if (!hunger) {
     return;
   }
+
+  const praegune_nalg = Number(hunger.value);
 
   if (praegune_nalg >= 100) {
     alert("Pets pole näljane");
@@ -89,9 +91,8 @@ async function toggleImg() {
   const kuluv = Math.min(5, toit_kogus);
   const uus_nalg = Math.min(100, praegune_nalg + kuluv);
 
-  hunger.value = uus_nalg;
-  localStorage.setItem("hunger_storage", HUNGER_STORAGE);
-  uuendaToitKogus(uus_nalg);
+  uuenda_nalg(uus_nalg);
+  uuendaToitKogus(toit_kogus - kuluv);
 
   if (img) {
     img.hidden = false;
@@ -116,7 +117,7 @@ function drainHungerMain() {
   if (!hunger) {
     return;
   }
-  setInterval(drainHunger, 300000);
+  setInterval(drainHunger, 300);
   function drainHunger() {
     const praegune_nalg = Number(hunger.value);
     if (praegune_nalg > 0) {

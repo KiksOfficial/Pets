@@ -25,6 +25,12 @@ body {
 
   border-bottom: 2px solid #e07a70;
 }
+.header-right {
+  margin-left: auto;
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+}
 
 .header-button {
   background-color: #f8ad9d;
